@@ -3,6 +3,12 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+$sqliteDatabase = env('DB_DATABASE');
+
+if (! is_string($sqliteDatabase) || $sqliteDatabase === '' || $sqliteDatabase === 'laravel') {
+    $sqliteDatabase = database_path('database.sqlite');
+}
+
 return [
 
     /*
@@ -35,7 +41,7 @@ return [
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),
-            'database' => env('DB_DATABASE', database_path('database.sqlite')),
+            'database' => $sqliteDatabase,
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
             'busy_timeout' => null,

@@ -14,6 +14,7 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSeeText('Dashboard Kumpulin.com');
+            ->assertSeeText('Kumpulin.com')
+            ->assertSeeText('Dashboard Kegiatan');
     }
 }

@@ -37,6 +37,7 @@ return [
 
     'rekap_api' => [
         'token' => env('REKAP_API_TOKEN'),
+        'disk' => env('REKAP_STORAGE_DISK') ?: (env('FILESYSTEM_DISK') ?: 'local'),
     ],
 
 ];

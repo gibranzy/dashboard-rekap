@@ -9,11 +9,15 @@
 
 ## Rekap API
 
-The authenticated `POST /api/rekap` endpoint accepts `multipart/form-data`. Configure a long, random `REKAP_API_TOKEN` in the server's `.env` file and send it as an `Authorization: Bearer <token>` header. Keep the token secret and use HTTPS outside local development.
+The authenticated `/api/rekap` endpoints accept `multipart/form-data`. Configure a long, random `REKAP_API_TOKEN` in the server's `.env` file and send it as an `Authorization: Bearer <token>` header. Keep the token secret and use HTTPS outside local development.
 
-Required text fields are `tanggal_surat` and `tanggal_kegiatan` (`YYYY-MM-DD`), `no_surat`, `perihal`, `tempat`, `nama_kegiatan`, and `asal_surat`. The required `file_excel` accepts XLS, XLSX, or CSV files up to 20 MB. The optional `file_surat` accepts any file up to 20 MB. Uploaded files are stored on Laravel's private local disk.
+- `POST /api/rekap`: create a recap entry. Required text fields are `tanggal_surat` and `tanggal_kegiatan` (`YYYY-MM-DD`), `no_surat` (unique), `perihal`, `tempat`, `nama_kegiatan`, and `asal_surat`. Optional text fields are `kategori` (`undangan`, `surat_dinas`, `lainnya`), `tujuan`, `perlakuan`, and `ocr_text`. The required `file_excel` accepts `xls`, `xlsx`, or `csv` up to 20 MB. The optional `file_surat` accepts `pdf`, `jpg`, `jpeg`, or `png` up to 20 MB. Optional `dokumen[]` accepts additional archive files (`pdf`, `doc`, `docx`, `xls`, `xlsx`, `csv`, `txt`, `jpg`, `jpeg`, `png` up to 20 MB).
+- `PUT` / `PATCH /api/rekap/{rekap}`: update or revise an existing recap and optionally replace `file_excel` or `file_surat`.
+- `POST /api/rekap/{rekap}/dokumen`: attach an additional important document (`judul`, optional `jenis`, optional `catatan`, required `file`) to an existing recap.
 
-Run the database migration with `php artisan migrate`. For example:
+Storage disk is configured via `REKAP_STORAGE_DISK` (falls back to `FILESYSTEM_DISK`, default `local` at `storage/app/private`). For serverless deployments such as Vercel, set `REKAP_STORAGE_DISK=s3` (compatible with S3 / Cloudflare R2) and configure an external database (`DB_CONNECTION`).
+
+Run the database migrations with `php artisan migrate`. For example:
 
 ```sh
 curl -X POST http://localhost:8000/api/rekap \
